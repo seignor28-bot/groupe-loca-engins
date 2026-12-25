@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trouvez pour vous – Votre besoin, notre réseau</title>
+<meta name="description" content="Décrivez votre besoin au Togo : véhicules, engins, matériaux, immobilier. Nous cherchons le fournisseur.">
+<style>
+:root{color-scheme:light dark;--bg:#eef3fb;--ink:#10213f;--card:#fff;--line:#b9c6de;--head:#15326b;--acc:#f2a900}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1626;--ink:#eaf0fb;--card:#16223a;--line:#32456b}}
+*{box-sizing:border-box}
+body{margin:0;font-family:Verdana,Geneva,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--head);color:#fff;padding:14px 18px 30px;border-bottom:8px solid var(--acc)}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top a{color:#fff}
+#lang{font:inherit;background:transparent;color:#fff;border:1px solid #fff;border-radius:20px;padding:4px 14px}
+h1{font-size:2rem;line-height:1.15;margin:28px auto 6px;max-width:600px}
+header p{margin:0 auto;max-width:600px}
+main{max-width:600px;margin:0 auto;padding:20px 16px 40px}
+label{display:block;font-weight:bold;margin:18px 0 6px}
+select,textarea,input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:6px;padding:12px}
+button.send{width:100%;margin-top:22px;font:inherit;font-weight:bold;font-size:1.05rem;background:var(--acc);color:#10213f;border:0;border-radius:30px;padding:15px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.note{font-size:.85rem}
+footer{text-align:center;font-size:.85rem;padding:20px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><a href="index.html" data-en="← Loca-Engins">← Loca-Engins</a><button id="lang" type="button">EN</button></div>
+<h1 data-en="Find it for you">Trouvez pour vous</h1>
+<p data-en="Your need, our network.">Votre besoin, notre réseau.</p>
+</header>
+<main>
+<form id="f">
+<label for="cat" data-en="What are you looking for?">Que cherchez-vous ?</label>
+<select id="cat" required>
+<option value="" data-en="Choose a category">Choisissez une catégorie</option>
+<option data-en="Car, truck or vehicle rental">Location de voitures, camions, véhicules</option>
+<option data-en="Construction equipment and cranes">Engins BTP, grues, équipements</option>
+<option data-en="Industrial products (ethanol, raw materials)">Produits industriels (éthanol, matières premières)</option>
+<option data-en="Building materials and spare parts">Matériaux de construction, pièces détachées</option>
+<option data-en="Property and accommodation">Immobilier et hébergement</option>
+<option data-en="Other request">Autre demande</option>
+</select>
+<label for="need" data-en="Describe your need (quantity, date, budget)">Décrivez votre besoin (quantité, date, budget)</label>
+<textarea id="need" rows="5" required></textarea>
+<label for="place" data-en="Where are you?">Où êtes-vous ?</label>
+<input id="place" required autocomplete="address-level2">
+<button class="send" type="submit" data-en="Send on WhatsApp">Envoyer sur WhatsApp</button>
+<p class="note" data-en="WhatsApp opens with your message ready. Press send there. A commission may apply, agreed with you beforehand.">WhatsApp s’ouvre avec votre message prêt. Appuyez alors sur envoyer. Une commission peut s’appliquer, convenue avec vous à l’avance.</p>
+</form>
+</main>
+<footer>© 2026 Groupe Loca-Engins<br><a href="mentions-legales.html" data-en="Legal notice">Mentions légales</a></footer>
+<script>
+(function(){
+var lang="fr",els=document.querySelectorAll("[data-en]");
+els.forEach(function(e){e.dataset.fr=e.textContent;});
+document.getElementById("lang").onclick=function(){
+  lang=lang==="fr"?"en":"fr";
+  els.forEach(function(e){e.textContent=e.dataset[lang];});
+  this.textContent=lang==="fr"?"EN":"FR";
+  document.documentElement.lang=lang;
+};
+document.getElementById("f").onsubmit=function(ev){
+  ev.preventDefault();
+  var c=document.getElementById("cat"),fr=lang==="fr";
+  var msg="TROUVEZ POUR VOUS\n"+(fr?"Catégorie : ":"Category: ")+c.options[c.selectedIndex].textContent+
+    "\n"+(fr?"Besoin : ":"Need: ")+document.getElementById("need").value.trim()+
+    "\n"+(fr?"Lieu : ":"Location: ")+document.getElementById("place").value.trim();
+  location.href="https://wa.me/22890426482?text="+encodeURIComponent(msg);
+};
+})();
+</script>
+</body>
+</html>
